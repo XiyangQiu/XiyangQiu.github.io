@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xiyang (Cooper) Qiu</title>
+<meta name="description" content="Xiyang (Cooper) Qiu, mechanical and computer engineering student at NYU Tandon, researching laser powder bed fusion of AlF357 aluminum.">
+<meta property="og:title" content="Xiyang (Cooper) Qiu">
+<meta property="og:description" content="Mechanical and computer engineering at NYU Tandon. Research on laser powder bed fusion of AlF357.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xiyangqiu.github.io/">
+<link rel="canonical" href="https://xiyangqiu.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2318191B'/%3E%3Cpath d='M-6 18L18-6M0 24L24 0M6 30L30 6M12 36L36 12' stroke='%23F7F6F2' stroke-width='1.6' opacity='.45'/%3E%3Ccircle cx='21' cy='11' r='3.4' fill='%23E8590C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --paper:#F7F6F2; --paper-2:#ECEBE4; --ink:#18191B; --ink-2:#45474B; --muted:#6B6D71;
+  --rule:#D8D6CE; --rule-2:#E5E3DC;
+  --laser:#E8590C; --laser-ink:#B5420B; --laser-wash:rgba(232,89,12,.09);
+  --serif:'Source Serif 4','Source Serif Pro',Georgia,'Times New Roman',serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@property --hatch{syntax:'<angle>';inherits:false;initial-value:45deg}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit}
+em{font-style:italic}
+
+/* ---------- layout ---------- */
+.wrap{display:grid;grid-template-columns:minmax(440px,46%) 1fr;grid-template-rows:minmax(0,1fr);height:100vh;height:100dvh}
+.left{height:100%;overflow-y:auto;padding:36px 56px 28px;display:flex;flex-direction:column}
+.right{position:relative;height:100%;display:flex;flex-direction:column;border-left:1px solid var(--rule);
+  background-color:var(--paper-2);
+  background-image:repeating-linear-gradient(var(--hatch),transparent 0 11px,rgba(24,25,27,.055) 11px 12px);
+  transition:--hatch 1.2s cubic-bezier(.2,.7,.2,1)}
+.stage{flex:1;min-height:0;overflow-y:auto;padding:0 40px}
+@media (min-width:901px){body{overflow:hidden}}
+
+/* ---------- left column ---------- */
+.top,.links{display:flex;align-items:center;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.top{justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--rule)}
+.bio{margin:auto 0;padding:44px 0;max-width:560px}
+h1{font:600 clamp(36px,3.5vw,50px)/1.05 var(--serif);letter-spacing:-.012em;margin:0 0 12px}
+h1 .aka{font-weight:400;font-style:italic;color:var(--ink-2)}
+.tagline{font:500 11.5px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--laser-ink);margin:0 0 28px}
+.bio p.t{font:400 18px/1.68 var(--serif);color:var(--ink-2);margin:0 0 15px}
+a.k{color:var(--ink);text-decoration:underline;text-decoration-color:var(--laser);text-decoration-thickness:1.5px;text-underline-offset:4px;border-radius:2px;transition:background-color .15s,color .15s}
+a.k:hover{background:var(--laser-wash)}
+a.k[aria-current]{color:var(--laser-ink);text-decoration-thickness:2.5px;background:var(--laser-wash)}
+a.plain{color:var(--ink);text-decoration:underline dotted;text-decoration-color:var(--ink-2);text-underline-offset:4px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--laser);outline-offset:2px}
+.links{gap:22px;padding-top:14px;border-top:1px solid var(--rule)}
+.links a{text-decoration:none;color:var(--ink-2)}
+.links a:hover{color:var(--laser-ink)}
+.links .upd{margin-left:auto;letter-spacing:.08em}
+
+/* ---------- panels ---------- */
+.panel{position:relative;max-width:640px;margin:56px auto;padding:38px 44px 42px;background:var(--paper);border:1px solid var(--rule)}
+.js .panel:not(.on){display:none}
+.panel .label{display:flex;align-items:center;gap:10px;margin:0 0 18px;font:500 10.5px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.panel .label .code{flex:none;white-space:nowrap;background:var(--ink);color:var(--paper);padding:4px 7px 3px;letter-spacing:.08em}
+.panel h2{font:600 31px/1.14 var(--serif);letter-spacing:-.01em;margin:0 0 10px;color:var(--ink)}
+.panel h2.long{font-size:23px;line-height:1.28}
+.panel h3{font:500 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:28px 0 12px}
+.panel p{font:400 15.5px/1.68 var(--sans);color:var(--ink-2);margin:0 0 14px}
+.panel p.meta{font:500 11px/1.65 var(--mono);letter-spacing:.03em;color:var(--muted);margin:0 0 18px}
+.panel p.cite{font:400 16px/1.6 var(--serif);color:var(--ink);margin:0 0 6px}
+.panel p.note{font:italic 400 14.5px/1.6 var(--serif);color:var(--muted);margin-top:20px}
+.panel p.hint{font:500 11px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--laser-ink);margin:24px 0 0}
+.panel p.quote{border-left:2px solid var(--laser);padding:2px 0 2px 16px;font:italic 400 16.5px/1.6 var(--serif);color:var(--ink);margin:22px 0}
+.list{list-style:none;margin:0 0 14px;padding:0}
+.list li{position:relative;padding-left:20px;font:400 15px/1.62 var(--sans);color:var(--ink-2);margin-bottom:9px}
+.list li::before{content:'';position:absolute;left:2px;top:.78em;width:9px;height:1.5px;background:var(--laser)}
+.list li b{color:var(--ink);font-weight:600}
+a.x{color:var(--ink);text-decoration:underline dotted;text-decoration-color:var(--laser);text-underline-offset:3px}
+a.x:hover{color:var(--laser-ink)}
+.g{font:500 9.5px/1 var(--mono);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--laser-ink);border:1px solid currentColor;padding:2px 4px 1px;margin-left:3px;vertical-align:2px}
+/* redacted (unpublished) text: the real words are not in this file at all */
+.redact{display:inline-block;max-width:100%;min-width:3.4em;width:var(--w,auto);padding:0 .5em;background:var(--ink);color:var(--paper);
+  font:600 .74em/1.3 var(--mono);letter-spacing:.3em;text-indent:.3em;text-align:center;vertical-align:.08em;white-space:nowrap;cursor:help;user-select:none}
+/* no overflow:hidden here: it would move an inline-block's baseline to its bottom edge and lift the bar */
+.stats b .redact{font-size:.56em;line-height:1.35;vertical-align:.22em}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:20px 0 24px}
+.stats div{padding:14px 10px 12px 0;min-width:0}
+.stats div+div{padding-left:14px;border-left:1px solid var(--rule-2)}
+.stats b{display:block;font:600 25px/1.1 var(--serif);letter-spacing:-.01em;color:var(--ink);white-space:nowrap}
+.stats div>span{display:block;margin-top:6px;font:500 10px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+
+.facts{display:grid;grid-template-columns:136px 1fr;margin:18px 0 6px;border-top:1px solid var(--rule)}
+.facts dt,.facts dd{margin:0;padding:10px 0;border-bottom:1px solid var(--rule-2)}
+.facts dt{font:500 10px/1.7 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:12px;padding-right:12px}
+.facts dd{font:400 14.5px/1.55 var(--sans);color:var(--ink-2)}
+
+.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.steps li{display:grid;grid-template-columns:178px 1fr;gap:14px;padding:11px 0;border-bottom:1px solid var(--rule-2)}
+.steps a{font:500 11px/1.55 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding-top:2px}
+.steps a::after{content:'\00a0\2192';color:var(--laser)}
+.steps a:hover{color:var(--laser-ink)}
+.steps span{font:400 14px/1.55 var(--sans);color:var(--ink-2)}
+
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.tags span{font:500 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--rule);padding:7px 9px 6px;color:var(--ink-2)}
+
+/* ---------- figures / image slots ---------- */
+figure.shot{margin:22px 0}
+figure.shot img{display:block;width:100%;height:auto;border:1px solid var(--rule);background:var(--paper-2)}
+figure.shot figcaption{margin-top:8px;font:500 10.5px/1.5 var(--mono);letter-spacing:.03em;color:var(--muted)}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
+.shots figure.shot{margin:0}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0}
+.mosaic .tile{position:relative;aspect-ratio:4/3;overflow:hidden;border:1px solid var(--rule);background:var(--paper-2)}
+.mosaic .tile.tall{grid-row:span 2;aspect-ratio:auto}
+.mosaic .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mosaic figcaption{grid-column:1/-1;font:500 10.5px/1.5 var(--mono);letter-spacing:.03em;color:var(--muted)}
+figure.portrait{max-width:290px;margin-top:4px}
+figure.shot.narrow{max-width:340px}
+figure.missing{display:none}
+.need{display:none}
+.draft figure.missing{display:block}
+.draft figure.missing img{display:none}
+.draft figure.missing .need{display:flex;flex-direction:column;justify-content:center;gap:7px;aspect-ratio:3/2;padding:16px 18px;border:1.5px dashed var(--laser);
+  background:repeating-linear-gradient(45deg,transparent 0 9px,var(--laser-wash) 9px 10px);color:var(--laser-ink);font:500 11px/1.5 var(--mono)}
+.draft figure.portrait.missing .need{aspect-ratio:4/5}
+/* sealed (unpublished) figures: the image file itself is already blurred beyond recovery */
+figure.sealed .seal{position:relative;overflow:hidden;border:1px solid var(--rule);background:var(--paper-2)}
+figure.sealed .seal img{border:0}
+figure.sealed .seal::after{content:'??? · unpublished';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:10px 14px 9px;
+  background:var(--ink);color:var(--paper);font:600 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+.missing .seal{display:none}
+.need b{font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.need span{color:var(--ink-2)}
+.need code{font:inherit;color:var(--ink)}
+.draft-badge{display:none}
+.draft .draft-badge{display:block;position:fixed;right:16px;bottom:16px;z-index:30;max-width:300px;padding:9px 11px;background:var(--ink);color:var(--paper);font:500 10px/1.5 var(--mono);letter-spacing:.07em;text-transform:uppercase}
+.draft body.sheet .draft-badge{display:none}
+
+/* ---------- laser-scan reveal ---------- */
+.panel.reveal{animation:reveal .8s cubic-bezier(.25,.7,.2,1) backwards}
+.panel.reveal::after{content:'';position:absolute;left:-1px;right:-1px;top:0;height:2px;opacity:0;transform:translateY(-100%);pointer-events:none;
+  background:var(--laser);box-shadow:0 0 12px 1px rgba(232,89,12,.55);animation:sweep .8s cubic-bezier(.25,.7,.2,1) both}
+@keyframes reveal{from{clip-path:inset(-4px -4px 100% -4px)}to{clip-path:inset(-4px -4px -4px -4px)}}
+@keyframes sweep{0%{top:0;opacity:1}86%{opacity:1}100%{top:100%;opacity:0}}
+
+/* ---------- mobile: panels open as a sheet ---------- */
+.sheet-bar{display:none}
+@media (max-width:900px){
+  .wrap{display:block;height:auto}
+  .left{height:auto;padding:18px 16px 22px}
+  .bio{padding:40px 0 30px}
+  .bio p.t{font-size:17.5px}
+  .right{position:fixed;inset:0;z-index:20;height:auto;border-left:0;visibility:hidden;transform:translateY(100%);
+    transition:transform .38s cubic-bezier(.2,.8,.2,1),visibility 0s linear .38s,--hatch 1.2s cubic-bezier(.2,.7,.2,1)}
+  body.sheet{overflow:hidden}
+  body.sheet .right{visibility:visible;transform:none;transition:transform .38s cubic-bezier(.2,.8,.2,1),visibility 0s,--hatch 1.2s cubic-bezier(.2,.7,.2,1)}
+  .sheet-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 10px 9px 16px;background:var(--paper);border-bottom:1px solid var(--rule);
+    font:500 10.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+  .close{flex:none;font:500 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--paper);border:0;padding:10px 12px;cursor:pointer}
+  .stage{padding:0 10px}
+  .panel{margin:12px auto 28px;padding:24px 18px 30px}
+  .panel h2{font-size:26px}
+  .panel h2.long{font-size:20px}
+  .stats b{font-size:20px}
+  .stats div+div{padding-left:10px}
+  .facts{grid-template-columns:100px 1fr}
+  .shots{grid-template-columns:1fr}
+  .steps li{grid-template-columns:1fr;gap:3px}
+}
+@media (prefers-reduced-motion:reduce){
+  .panel.reveal,.panel.reveal::after{animation:none}
+  .right,body.sheet .right{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="left">
+    <header class="top"><span>NYU Tandon · B.S. ’27</span><span>Brooklyn, NY</span></header>
+
+    <main class="bio">
+      <h1>Xiyang <span class="aka">(Cooper)</span> Qiu</h1>
+      <p class="tagline">Mechanical &amp; computer engineering · metal additive manufacturing</p>
+
+      <p class="t">I’m a senior at NYU Tandon, double-majoring in <a class="k" href="#education">mechanical and computer engineering</a>. I like problems that need <a class="k" href="#toolbox">a microscope, a test rig, and some code</a> at the same time.</p>
+
+      <p class="t">Since 2025 I’ve worked in Prof. Nikhil Gupta’s Composite Materials and Mechanics Laboratory on <a class="k" href="#research">laser powder bed fusion of AlF357</a>, asking a simple question: if 30 different sets of print settings deliver the same energy density, do they make the same material?</p>
+
+      <p class="t">I <a class="k" href="#prep">sectioned and polished</a> the specimens, took about <a class="k" href="#microscopy">1,000 micrographs</a>, ran the <a class="k" href="#xrf">XRF</a> tests, helped with <a class="k" href="#nanoindentation">nanoindentation</a>, and analyzed a <a class="k" href="#tensile">140-specimen tensile study</a>. The short answer is <span class="redact" role="img" aria-label="redacted until publication" title="Unpublished: revealed after publication">???</span>, and the long answer is a <a class="k" href="#paper">manuscript</a> now in preparation for <em>Additive Manufacturing</em>.</p>
+
+      <p class="t">I’m applying to graduate programs for Fall 2027, with interests in advanced and additive manufacturing, materials science, and mechanics. Next, I want to find out whether <a class="k" href="#next">machine learning</a> can read those etched images, counting pores and tracing laser tracks, and connect what it finds to how each part was printed.</p>
+
+      <p class="t">Outside the lab, I led the senior design team that built a <a class="k" href="#feeder">vibratory feeder</a>, lead a VIP subteam working on <a class="k" href="#cad">AI-assisted CAD</a>, and have tested a <a class="k" href="#boat">candle-powered boat</a> and <a class="k" href="#structures">3D-printed columns</a> in practicum courses. I spent a summer as an <a class="k" href="#intern">engineering intern</a> at a packaging-machinery maker in Wuxi, China, and I <a class="k" href="#teaching">tutor</a> physics and mechanics at NYU’s Polytechnic Tutoring Center.</p>
+
+      <p class="t">Otherwise, I’m probably <a class="k" href="#cycling">adjusting someone’s derailleur</a> at the NYU Cycling Club. The best way to reach me is <a class="plain" href="mailto:xq629@nyu.edu">email</a>.</p>
+    </main>
+
+    <footer class="links">
+      <a href="resume.pdf">Resume</a>
+      <a href="mailto:xq629@nyu.edu">Email</a>
+      <a href="https://github.com/XiyangQiu">GitHub</a>
+      <span class="upd">Updated Dec 2026</span>
+    </footer>
+  </section>
+
+  <aside class="right" aria-label="Details">
+    <div class="sheet-bar"><span class="sheet-label"></span><button type="button" class="close">Close</button></div>
+    <div class="stage">
+
+      <!-- 00 · default panel (desktop) -->
+      <article class="panel" data-id="overview" data-code="00" data-title="Overview">
+        <p class="label"><span class="code">00</span>Overview</p>
+        <figure class="shot portrait" data-need="A recent photo of you, portrait orientation (about 4:5)">
+          <img src="images/portrait.jpg" width="960" height="1200" alt="Xiyang Qiu with a Bernese mountain dog">
+        </figure>
+        <dl class="facts">
+          <dt>Studying</dt><dd>B.S. Mechanical Engineering &amp; Computer Engineering, NYU Tandon, expected May 2027</dd>
+          <dt>GPA</dt><dd>3.90 / 4.00 · Dean’s List 2023–2026</dd>
+          <dt>Research</dt><dd>Laser powder bed fusion of AlF357, Composite Materials and Mechanics Laboratory (Prof. Nikhil Gupta)</dd>
+          <dt>Interests</dt><dd>Advanced manufacturing, additive manufacturing, materials science, mechanics</dd>
+          <dt>Applying</dt><dd>Graduate programs, Fall 2027</dd>
+        </dl>
+        <p class="hint">← Select an underlined phrase to open it here.</p>
+      </article>
+
+      <!-- E-01 · education -->
+      <article class="panel" data-id="education" data-code="E-01" data-title="Education">
+        <p class="label"><span class="code">E-01</span>Education</p>
+        <h2>NYU Tandon School of Engineering</h2>
+        <p class="meta">B.S. Mechanical Engineering &amp; Computer Engineering (double major) · Sep 2023 – May 2027 (expected)</p>
+        <div class="stats">
+          <div><b>3.90</b><span>GPA / 4.00</span></div>
+          <div><b>2023–26</b><span>Dean’s List</span></div>
+          <div><b>ΤΒΠ</b><span>Tau Beta Pi</span></div>
+        </div>
+        <p>In my sophomore year, a measurement systems course got me interested in controls. When I mapped out the rest of my courses, I found I could add computer engineering and still graduate in four years, so I did.</p>
+        <h3>Selected coursework</h3>
+        <dl class="facts">
+          <dt>Mechanics &amp; design</dt><dd>Solid Mechanics <i class="g">grad</i>, Finite Element Modeling, Machine Design, Mechanics of Materials</dd>
+          <dt>Materials &amp; manufacturing</dt><dd>Additive Manufacturing of Metallic Materials <i class="g">grad</i>, Materials Science &amp; Lab</dd>
+          <dt>Thermal-fluids</dt><dd>Thermodynamics, Fluid Mechanics, Heat Transfer, Thermo-Fluids Practicum</dd>
+          <dt>Controls &amp; computing</dt><dd>Machine Learning Systems Engineering &amp; Operations <i class="g">grad</i>, Real-Time Embedded Systems <i class="g">grad</i>, Machine Learning, Automatic Control, Measurement Systems, Computer Architecture, Digital Logic</dd>
+        </dl>
+        <figure class="shot narrow" data-need="Controls lab photo">
+          <img src="images/maglev.jpg" width="961" height="1200" alt="Quanser magnetic levitation rig holding a steel ball under an electromagnet" loading="lazy">
+          <figcaption>The Quanser magnetic levitation rig from my Automatic Control lab, here because it’s fun.</figcaption>
+        </figure>
+        <h3>Honors &amp; programs</h3>
+        <ul class="list">
+          <li>Tandon Undergraduate Summer Research Program (UGSRP), 2026</li>
+          <li>Tau Beta Pi Engineering Honor Society, New York Rho Chapter</li>
+          <li>Dean’s List, 2023–2026</li>
+        </ul>
+      </article>
+
+      <!-- S-01 · toolbox -->
+      <article class="panel" data-id="toolbox" data-code="S-01" data-title="Toolbox">
+        <p class="label"><span class="code">S-01</span>Toolbox</p>
+        <h2>A microscope, a test rig, and some code</h2>
+        <p>The tools I use most, linked to where they show up on this site.</p>
+        <dl class="facts">
+          <dt>Characterization</dt><dd>Metallography, optical microscopy (Nikon), <a class="x" href="#tensile">tensile testing (Instron)</a>, <a class="x" href="#nanoindentation">nanoindentation (Anton Paar)</a>, Oliver–Pharr analysis, <a class="x" href="#xrf">XRF (Bruker)</a>, XRD, SEM</dd>
+          <dt>Sample prep</dt><dd><a class="x" href="#prep">Precision sectioning, hot mounting (Struers), diamond and vibratory polishing (Buehler), etching</a></dd>
+          <dt>CAD &amp; simulation</dt><dd>SolidWorks, Fusion 360, Onshape, <a class="x" href="#cad">build123d</a>, <a class="x" href="#feeder">Ansys Workbench (FEA)</a></dd>
+          <dt>Measurement</dt><dd><a class="x" href="#boat">Infrared thermography, thermocouples, Schlieren imaging, load-cell data acquisition</a></dd>
+          <dt>Fabrication &amp; controls</dt><dd>3D printing (Bambu Lab), laser cutting, CNC, circuit prototyping, <a class="x" href="#intern">Siemens PLC</a>, Arduino</dd>
+          <dt>Programming &amp; AI</dt><dd>Python (NumPy, pandas, PyTorch), MATLAB/Simulink, C++, C#, Java, Verilog (ModelSim), HTML/CSS, GameMaker; <a class="x" href="#cad">LLM-assisted CAD automation (MCP)</a></dd>
+        </dl>
+      </article>
+
+      <!-- R-01 · research overview -->
+      <article class="panel" data-id="research" data-code="R-01" data-title="Research">
+        <p class="label"><span class="code">R-01</span>Research</p>
+        <h2>Same energy density, same material?</h2>
+        <p class="meta">Composite Materials and Mechanics Laboratory, NYU Tandon · Sep 2025 – present<br>PI: Prof. Nikhil Gupta · Mentor: Caleb Beckwith</p>
+        <div class="stats">
+          <div><b>30</b><span>parameter sets</span></div>
+          <div><b><span class="redact" role="img" aria-label="redacted until publication" title="Unpublished: revealed after publication">???</span></b><span>same nominal VED, J/mm³</span></div>
+          <div><b><span class="redact" role="img" aria-label="redacted until publication" title="Unpublished: revealed after publication">???</span></b><span>headline result</span></div>
+        </div>
+        <p>Laser powder bed fusion builds metal parts by melting powder one layer at a time. Its settings are often summarized by a single number, the volumetric energy density (VED), which combines laser power, scan speed, hatch spacing, and layer thickness.</p>
+        <p>We printed AlF357 aluminum specimens with 30 combinations of those settings, all at the same nominal energy density (<span class="redact" role="img" aria-label="redacted until publication" title="Unpublished: revealed after publication">???</span> J/mm³) and with layer thicknesses from 60 to 120 µm, then compared their microstructure, chemistry, local properties, and tensile response.</p>
+        <p>What we found: <span class="redact" style="--w:24ch" role="img" aria-label="redacted until publication" title="Unpublished: revealed after publication">???</span>. The paper calls the signature that processing leaves in the material a processing-induced material fingerprint.</p>
+        <p class="note">Black bars hide results from a manuscript that hasn’t been published yet. I’ll fill them in once it is.</p>
+        <figure class="shot sealed" data-need="Graphical abstract (blurred before it goes online)">
+          <div class="seal"><img src="images/graphical-abstract.jpg" width="1200" height="582" alt="Graphical abstract, blurred until publication" loading="lazy"></div>
+          <figcaption>Graphical abstract, blurred until the paper is published.</figcaption>
+        </figure>
+        <h3>What I did</h3>
+        <ul class="steps">
+          <li><a href="#prep">Sectioning &amp; polishing</a><span>Cut, mounted, and polished A/C/S faces; remounted every sample for nanoindentation</span></li>
+          <li><a href="#microscopy">Optical microscopy</a><span>About 1,000 etched micrographs, 100×–1000×</span></li>
+          <li><a href="#xrf">XRF</a><span>All 28 composition tests, plots, and tables</span></li>
+          <li><a href="#nanoindentation">Nanoindentation</a><span>Berkovich testing and Oliver–Pharr analysis</span></li>
+          <li><a href="#tensile">Tensile analysis</a><span>Strength and variability across 28 conditions</span></li>
+          <li><a href="#paper">Manuscript</a><span>Figures, graphical abstract, intermediate draft</span></li>
+        </ul>
+        <figure class="shot" data-need="Poster presentation photo">
+          <img src="images/ugsrp.jpg" width="1600" height="1200" alt="Xiyang Qiu standing next to the research poster at the UGSRP symposium" loading="lazy">
+          <figcaption>Presenting our poster at the Tandon Undergraduate Summer Research Program symposium. The poster is blurred until the paper is published.</figcaption>
+        </figure>
+      </article>
+
+      <!-- R-02 · specimen preparation -->
+      <article class="panel" data-id="prep" data-code="R-02" data-title="Specimen preparation">
+        <p class="label"><span class="code">R-02</span>Research · Specimen preparation</p>
+        <h2>Sectioning and polishing</h2>
+        <p>I did a large share of the sectioning, cutting printed specimens along the axial, coronal, and sagittal planes so each condition could be examined from three directions. We first mounted each plane as its own sample, then combined pieces from all three planes into a single mount.</p>
+        <p>At the start of the summer research program, the mounts weren’t flat enough for nanoindentation, so I remounted all of them.</p>
+        <figure class="shot narrow" data-need="Your own photo of the mounted samples">
+          <img src="images/mounted-samples.jpg" width="832" height="900" alt="One black mount holding three polished AlF357 sections" loading="lazy">
+          <figcaption>One mount holding the axial, coronal, and sagittal faces of a single print condition.</figcaption>
+        </figure>
+        <p>Before the final polish, Olivia Vikman and I ran short trials. A lightly textured pad worked well for fine polishing, but a coarser one trapped metal debris. Less water kept diamond particles on the sample and saved suspension, but it also risked leaving debris that scratched the surface. We settled the procedure only after those tests.</p>
+        <figure class="mosaic">
+          <div class="tile tall"><img src="images/prep-polisher.jpg" width="1050" height="1400" alt="Buehler VibroMet 2 vibratory polisher" loading="lazy"></div>
+          <div class="tile"><img src="images/prep-press.jpg" width="1400" height="1050" alt="An aluminum sample on the ram of a hot mounting press" loading="lazy"></div>
+          <div class="tile"><img src="images/prep-tray.jpg" width="1400" height="1050" alt="A tray of finished mounts labeled by set" loading="lazy"></div>
+          <figcaption>Left: the Buehler VibroMet 2 vibratory polisher. Right: a sample going into the hot mounting press, and a tray of finished mounts.</figcaption>
+        </figure>
+        <dl class="facts">
+          <dt>Faces</dt><dd>Axial (A), coronal (C), sagittal (S)</dd>
+          <dt>Mounting</dt><dd>Hot mounting (Struers)</dd>
+          <dt>Polishing</dt><dd>1 µm diamond, then 0.05 µm suspension on a vibratory polisher (Buehler)</dd>
+          <dt>Etching</dt><dd>Keller’s reagent</dd>
+        </dl>
+      </article>
+
+      <!-- R-03 · microscopy -->
+      <article class="panel" data-id="microscopy" data-code="R-03" data-title="Optical microscopy">
+        <p class="label"><span class="code">R-03</span>Research · Optical microscopy</p>
+        <h2>About 1,000 micrographs</h2>
+        <div class="stats">
+          <div><b>≈1,000</b><span>etched micrographs</span></div>
+          <div><b>100–1000×</b><span>magnification</span></div>
+          <div><b>A · C · S</b><span>faces per condition</span></div>
+        </div>
+        <p>After etching, I took most of the group’s optical micrographs to compare microstructure and porosity across print conditions and specimen faces.</p>
+        <figure class="shot sealed" data-need="Etched micrographs (blurred before they go online)">
+          <div class="seal"><img src="images/micrographs.jpg" width="1200" height="833" alt="Etched optical micrographs, blurred until publication" loading="lazy"></div>
+          <figcaption>Etched micrographs, blurred until the paper is published.</figcaption>
+        </figure>
+        <h3>An open question</h3>
+        <p>The etched coronal faces show a repeating pattern along the laser tracks. I measured its spacing on representative images to see whether it followed the programmed hatch spacing, and in the samples I checked it did not show a clear relationship.</p>
+        <p>Several parameters changed together in this batch, and some tracks were probably partly remelted by the next pass, so two-dimensional images alone couldn’t explain what the spacing corresponds to. I’d still like to answer that, with samples where parameters vary independently and measurements of melt-pool depth and shape. <a class="x" href="#next">More on that →</a></p>
+      </article>
+
+      <!-- R-04 · XRF -->
+      <article class="panel" data-id="xrf" data-code="R-04" data-title="XRF">
+        <p class="label"><span class="code">R-04</span>Research · Composition</p>
+        <h2>X-ray fluorescence</h2>
+        <p>I independently ran all 28 XRF tests with a handheld Bruker analyzer. After a safety walkthrough, I taught myself the software and data export, then compiled the spectra and composition tables, with the mean and standard deviation of each element, to compare alloy chemistry across the three sets.</p>
+        <p>It was also a lesson in what each technique can tell you: XRF identifies elemental composition, while crystal structure and phases call for XRD.</p>
+        <figure class="shot" data-need="The handheld XRF analyzer">
+          <img src="images/xrf-analyzer.jpg" width="1280" height="1024" alt="Bruker S1 TITAN handheld XRF analyzer" loading="lazy">
+          <figcaption>The Bruker S1 TITAN handheld analyzer.</figcaption>
+        </figure>
+        <figure class="shot sealed" data-need="XRF spectra (blurred before they go online)">
+          <div class="seal"><img src="images/xrf.jpg" width="1200" height="487" alt="XRF spectra, blurred until publication" loading="lazy"></div>
+          <figcaption>XRF spectra, blurred until the paper is published.</figcaption>
+        </figure>
+        <dl class="facts">
+          <dt>Instrument</dt><dd>Bruker handheld XRF analyzer</dd>
+          <dt>Tests</dt><dd>28 print conditions</dd>
+          <dt>Output</dt><dd>Spectra, composition plots, and tables (mean ± SD)</dd>
+        </dl>
+      </article>
+
+      <!-- R-05 · nanoindentation -->
+      <article class="panel" data-id="nanoindentation" data-code="R-05" data-title="Nanoindentation">
+        <p class="label"><span class="code">R-05</span>Research · Local properties</p>
+        <h2>Nanoindentation</h2>
+        <p>We mapped local hardness and elastic modulus with Berkovich nanoindentation on an Anton Paar HIT 300, across the axial, coronal, and sagittal faces of each condition. I processed the load–displacement data and calculated indentation hardness and elastic modulus with the Oliver–Pharr method.</p>
+        <p>In the last weeks of the summer program, I ran the afternoon and evening sessions, often until 6 p.m. and sometimes back after dinner, so we could test as many conditions as possible before it ended.</p>
+        <div class="shots">
+          <figure class="shot" data-need="The nanoindentation tester">
+            <img src="images/hit300.jpg" width="1280" height="1058" alt="Anton Paar HIT 300 nanoindentation tester" loading="lazy">
+            <figcaption>The Anton Paar HIT 300.</figcaption>
+          </figure>
+          <figure class="shot" data-need="The indenter over a sample">
+            <img src="images/indenter.jpg" width="1400" height="1156" alt="The indenter head above a mounted sample clamped in the vise" loading="lazy">
+            <figcaption>The indenter above a mounted sample.</figcaption>
+          </figure>
+        </div>
+        <figure class="shot sealed" data-need="Indentation-array micrographs (blurred before they go online)">
+          <div class="seal"><img src="images/indent-array.jpg" width="1200" height="788" alt="Nanoindentation arrays, blurred until publication" loading="lazy"></div>
+          <figcaption>Indentation arrays on the etched microstructure, blurred until the paper is published.</figcaption>
+        </figure>
+        <dl class="facts">
+          <dt>Instrument</dt><dd>Anton Paar HIT 300</dd>
+          <dt>Indenter</dt><dd>Berkovich</dd>
+          <dt>Analysis</dt><dd>Oliver–Pharr: indentation hardness and elastic modulus</dd>
+          <dt>Faces</dt><dd>Axial, coronal, sagittal</dd>
+        </dl>
+      </article>
+
+      <!-- R-06 · tensile -->
+      <article class="panel" data-id="tensile" data-code="R-06" data-title="Tensile testing">
+        <p class="label"><span class="code">R-06</span>Research · Bulk properties</p>
+        <h2>A 140-specimen tensile study</h2>
+        <div class="stats">
+          <div><b>140</b><span>specimens</span></div>
+          <div><b>28</b><span>print conditions</span></div>
+          <div><b>×5</b><span>replicates each</span></div>
+        </div>
+        <p>We tested ASTM E8 subsize specimens on an Instron frame. I helped run the tests and analyzed yield strength, ultimate tensile strength, fracture strain, and how much each varied across conditions.</p>
+        <p>That variability analysis fed the paper’s Pearson correlation and Pareto analyses. The headline: <span class="redact" style="--w:20ch" role="img" aria-label="redacted until publication" title="Unpublished: revealed after publication">???</span>.</p>
+        <figure class="shot" data-need="The tensile test setup">
+          <img src="images/instron.jpg" width="1254" height="1058" alt="Instron universal testing machine with a specimen in the grips" loading="lazy">
+          <figcaption>A specimen in the Instron grips.</figcaption>
+        </figure>
+        <figure class="shot sealed" data-need="Tensile box plots (blurred before they go online)">
+          <div class="seal"><img src="images/tensile.jpg" width="1200" height="339" alt="Tensile box plots, blurred until publication" loading="lazy"></div>
+          <figcaption>Tensile box plots, blurred until the paper is published.</figcaption>
+        </figure>
+      </article>
+
+      <!-- R-07 · manuscript -->
+      <article class="panel" data-id="paper" data-code="R-07" data-title="Manuscript">
+        <p class="label"><span class="code">R-07</span>Publication</p>
+        <h2 class="long">Processing-Induced Material Fingerprints in Laser Powder Bed Fusion of AlF357 under Constant Energy Density</h2>
+        <p class="cite">C. Beckwith, <b>X. Qiu</b>, O. Vikman, N. Gupta, M. Doddamani, R. Subramani</p>
+        <p class="meta">Manuscript in preparation for submission to <em>Additive Manufacturing</em></p>
+        <h3>My contributions</h3>
+        <ul class="list">
+          <li>Prepared some of the manuscript figures, including the graphical abstract.</li>
+          <li>Drafted an intermediate version of the manuscript.</li>
+          <li>Contributed experimental work and analysis: <a class="x" href="#prep">specimen preparation</a>, <a class="x" href="#microscopy">microscopy</a>, <a class="x" href="#xrf">XRF</a>, <a class="x" href="#nanoindentation">nanoindentation analysis</a>, and <a class="x" href="#tensile">tensile variability</a>.</li>
+        </ul>
+        <p class="note">A link to the paper will go here once it is published.</p>
+      </article>
+
+      <!-- N-01 · research interests -->
+      <article class="panel" data-id="next" data-code="N-01" data-title="Research interests">
+        <p class="label"><span class="code">N-01</span>Research interests</p>
+        <h2>Reading the fingerprint</h2>
+        <p>The etched images, tensile results, and nanoindentation data from this study make a rich dataset. I’d like to use machine learning to identify microstructural features, count and size pores in the micrographs, and relate those measurements to print parameters and measured properties. Eventually, that could help decide which parameter combinations are worth testing next.</p>
+        <p>I’m also curious about the structures along laser-track boundaries. With sample sets where parameters vary independently, and characterization that reveals melt-pool depth and shape, those features might show how a part was printed: a fingerprint in a more literal sense.</p>
+        <p>I’m starting to explore this in Prof. Gupta’s group, alongside graduate coursework in additive manufacturing and machine learning systems.</p>
+        <div class="tags"><span>Advanced manufacturing</span><span>Additive manufacturing</span><span>Materials science</span><span>Mechanics</span><span>Machine learning for materials</span></div>
+      </article>
+
+      <!-- P-01 · vibratory feeder -->
+      <article class="panel" data-id="feeder" data-code="P-01" data-title="Vibratory feeder">
+        <p class="label"><span class="code">P-01</span>Project · Senior design</p>
+        <h2>Compact vibratory feeder</h2>
+        <p class="meta">Team lead, five members · Mechanical Engineering Senior Design · Sep 2025 – May 2026</p>
+        <div class="stats">
+          <div><b>≈30</b><span>screws per minute</span></div>
+          <div><b>92→81</b><span>dB with enclosure</span></div>
+          <div><b>5</b><span>swappable tracks</span></div>
+        </div>
+        <p>A benchtop vibratory feeder for teaching labs and small workshops. We replaced a piston-impact design with an electromagnetic drive, and I designed and wired the half-wave rectifier that runs it at 60 Hz. We tuned the resonance by testing steel and composite leaf springs of different thicknesses and stacking arrangements.</p>
+        <div class="shots">
+          <figure class="shot" data-need="The prototype on the bench">
+            <img src="images/feeder-prototype.jpg" width="1600" height="1200" alt="Top view of the feeder prototype: a vibrating bowl feeding screws onto an orange 3D-printed track" loading="lazy">
+            <figcaption>Inside the prototype: the bowl feeds screws onto a 3D-printed linear track.</figcaption>
+          </figure>
+          <figure class="shot" data-need="The enclosure and controller">
+            <img src="images/feeder-enclosure.jpg" width="1600" height="1200" alt="Wooden enclosure with an acrylic lid and a white controller box" loading="lazy">
+            <figcaption>The enclosure and controller: power switch, fuse, and amplitude knobs for the bowl and linear drives.</figcaption>
+          </figure>
+        </div>
+        <ul class="list">
+          <li>Checked in Ansys that bolt preload would keep the bolted joints from loosening under sustained vibration.</li>
+          <li>Designed five swappable feed tracks in SolidWorks, then 3D-printed and tested them with nuts, screws, LEGO bricks, and bottle caps.</li>
+          <li>The full prototype fed about 30 screws per minute with no overheating in a one-hour test, and an enclosure cut noise from 92 to 81 dB.</li>
+          <li>Wrote major sections of the final report.</li>
+        </ul>
+        <figure class="shot" data-need="Showcase poster">
+          <img src="images/feeder-poster.jpg" width="1331" height="1030" alt="Senior design showcase poster for the vibratory feeder" loading="lazy">
+          <figcaption>Our poster at the senior design showcase.</figcaption>
+        </figure>
+      </article>
+
+      <!-- P-02 · AI-assisted CAD -->
+      <article class="panel" data-id="cad" data-code="P-02" data-title="AI-assisted CAD">
+        <p class="label"><span class="code">P-02</span>Project · Vertically Integrated Projects</p>
+        <h2>AI-assisted parametric CAD</h2>
+        <p class="meta">CAD Generation Subteam Lead · Metaverse for Education · Sep 2026 – present</p>
+        <p>Our three-person subteam turns photos from VR headsets (Apple Vision Pro, Meta) into editable 3D models.</p>
+        <p>I developed an LLM-driven text-to-CAD prototype that uses Python and build123d to generate parametric models from natural-language prompts or JSON specifications and export them as STEP and STL files. I then integrated the workflow with Onshape through the Model Context Protocol (MCP) to match the XR team’s tools.</p>
+        <figure class="shot" data-need="The prompt (cad_prompt.txt screenshot)">
+          <img src="images/cad-prompt.png" width="642" height="177" alt="A text prompt asking for a 100 by 20 by 10 millimeter bar exported as STEP and STL" loading="lazy">
+          <figcaption>1 · The prompt: a 100 × 20 × 10 mm bar, exported as STEP and STL, with its dimensions verified.</figcaption>
+        </figure>
+        <figure class="shot" data-need="The generated Python source (rectangular_bar.py screenshot)">
+          <img src="images/cad-code.png" width="753" height="753" alt="Generated build123d Python source for the parametric bar" loading="lazy">
+          <figcaption>2 · The generated parametric build123d source.</figcaption>
+        </figure>
+        <figure class="shot" data-need="The model render">
+          <img src="images/cad-model.jpg" width="1030" height="709" alt="Rendered 3D model of the rectangular bar" loading="lazy">
+          <figcaption>3 · The exported model.</figcaption>
+        </figure>
+        <figure class="shot" data-need="The JSON version's file tree">
+          <img src="images/cad-tree.png" width="711" height="312" alt="Project files for the JSON-driven version, with a geometry-validation script and test cases" loading="lazy">
+          <figcaption>4 · A JSON-driven version with a geometry-validation script and test cases.</figcaption>
+        </figure>
+      </article>
+
+      <!-- P-03 · candle-powered boat -->
+      <article class="panel" data-id="boat" data-code="P-03" data-title="Candle-powered boat">
+        <p class="label"><span class="code">P-03</span>Project · Thermal-fluids practicum</p>
+        <h2>Candle-powered boat</h2>
+        <p class="meta">Thermal-Fluids Practicum · Sep 2026 – present</p>
+        <p>A small putt-putt boat driven by a candle flame. I estimated its propulsion efficiency from video-tracked speed and thrust measured with an Arduino load cell, and analyzed audio recordings in MATLAB: curved wicks sustained a 15% higher pulse frequency than straight ones.</p>
+        <figure class="shot" data-need="The boat">
+          <img src="images/boat.jpg" width="1600" height="884" alt="The brass putt-putt boat with surface-area measurements drawn on its hull" loading="lazy">
+          <figcaption>Our boat, marked up to measure its surface area.</figcaption>
+        </figure>
+        <figure class="shot" data-need="Schlieren image of the flame">
+          <img src="images/boat-schlieren.jpg" width="1524" height="708" alt="Schlieren images of the heated plume above two wicks and one wick" loading="lazy">
+          <figcaption>Schlieren images of the hot plume above two wicks (left) and one wick (right).</figcaption>
+        </figure>
+        <div class="shots">
+          <figure class="shot" data-need="Wick photo">
+            <img src="images/boat-wicks.jpg" width="958" height="958" alt="Three candle wicks with straight, short, and curved shapes" loading="lazy">
+            <figcaption>Wick shapes we compared.</figcaption>
+          </figure>
+          <figure class="shot" data-need="Infrared (thermal camera) image">
+            <img src="images/boat-ir.jpg" width="515" height="515" alt="Thermal camera image showing the hot boiler of the boat" loading="lazy">
+            <figcaption>The boat through a FLIR thermal camera.</figcaption>
+          </figure>
+        </div>
+        <ul class="list">
+          <li>Visualized the flame with Schlieren imaging and measured temperatures with infrared thermography and thermocouples.</li>
+          <li>Measured pressure losses in a 26 mm copper pipe and applied the Darcy–Weisbach equation to three pipe datasets to estimate frictional head loss in the boat’s exhaust tubes.</li>
+        </ul>
+        <figure class="shot" data-need="Power budget chart">
+          <img src="images/boat-power.png" width="2000" height="880" alt="Bar chart on a log scale: candle heat about 46 watts, Carnot limit about 9.9 watts, propulsive power about 1.8 milliwatts" loading="lazy">
+          <figcaption>Where the candle’s power goes: heat input, the Carnot limit, and the propulsive power we measured.</figcaption>
+        </figure>
+      </article>
+
+      <!-- P-04 · structures -->
+      <article class="panel" data-id="structures" data-code="P-04" data-title="Structural design">
+        <p class="label"><span class="code">P-04</span>Project · Structures practicum</p>
+        <h2>Columns, pins, and a drop test</h2>
+        <p class="meta">Structures Practicum · Jan – May 2026</p>
+        <div class="stats">
+          <div><b>205→254 N</b><span>buckling load</span></div>
+          <div><b>22,698</b><span>pin layouts screened</span></div>
+          <div><b>&lt;75 g</b><span>peak in a 5 ft drop</span></div>
+        </div>
+        <figure class="mosaic">
+          <div class="tile tall"><img src="images/columns.jpg" width="960" height="1280" alt="Two segmented 3D-printed ABS columns" loading="lazy"></div>
+          <div class="tile"><img src="images/isolator-a.jpg" width="1400" height="1050" alt="A 3D-printed shock isolator with wave-shaped legs" loading="lazy"></div>
+          <div class="tile"><img src="images/isolator-b.jpg" width="1276" height="958" alt="A 3D-printed shock isolator with slotted legs" loading="lazy"></div>
+          <figcaption>Left: segmented ABS columns from the buckling tests. Right: two shock-isolator designs.</figcaption>
+        </figure>
+        <ul class="list">
+          <li>Designed, simulated, and physically tested a 3D-printed ABS column, raising the measured critical buckling load from 205 to 254 N by varying segment lengths.</li>
+          <li>Screened 22,698 pin layouts under eccentric loading with a custom MATLAB tool, predicting load capacities of 126–450 lbf.</li>
+          <li>Designed and drop-tested a one-piece ABS shock isolator, and verified with an equivalent static FEA that it kept peak payload acceleration below 75 g in a 5 ft drop.</li>
+        </ul>
+      </article>
+
+      <!-- W-01 · internship -->
+      <article class="panel" data-id="intern" data-code="W-01" data-title="Internship">
+        <p class="label"><span class="code">W-01</span>Industry</p>
+        <h2>Mechanical engineering intern</h2>
+        <p class="meta">Wuxi Dadong Machinery Manufacturing Co., Ltd. · CAD &amp; Simulation Test Department · Jun – Aug 2025 · Jiangsu, China</p>
+        <p>Automated packaging lines that pick up, fill, weigh, seal, and robotically palletize bags of rice, flour, and sugar.</p>
+        <ul class="list">
+          <li>Worked on Siemens SIMATIC S7-1200 PLC control logic for the lines.</li>
+          <li>Selected parts from the SolidWorks library and prepared bills of materials for four packaging lines, then modeled custom connectors and a conveyor for a proposed maltodextrin line.</li>
+          <li>Performed finite element analysis of sealing-lip deformation and on-machine wear tests for 30, 40, and 50 mm suction cups, supporting the decision to keep the 40 mm cup.</li>
+          <li>Found that lowering vacuum extended cup life by one month with laminated bags and three weeks with unlaminated bags, while keeping 99% pickup success.</li>
+        </ul>
+      </article>
+
+      <!-- T-01 · teaching & service -->
+      <article class="panel" data-id="teaching" data-code="T-01" data-title="Teaching">
+        <p class="label"><span class="code">T-01</span>Teaching &amp; service</p>
+        <h2>Tutoring and service</h2>
+        <ul class="list">
+          <li><b>Physics &amp; Mechanical Engineering Tutor</b>, Polytechnic Tutoring Center, NYU Tandon · Sep 2026 – present. I tutor undergraduates in physics, statics, mechanics of materials, materials science, and circuits, 9+ hours a week.</li>
+          <li><b>Deputy Leader, IT Group</b>, NYU Chinese Students and Scholars Association · Sep 2024 – Sep 2026. Led development and maintenance of the association’s WordPress website and forum, and built web tools for events.</li>
+        </ul>
+        <p class="quote">I try to understand the reasoning behind a suggestion and test it when I can, whether it comes from a professor, a lab mate, or a student I tutor.</p>
+      </article>
+
+      <!-- X-01 · cycling -->
+      <article class="panel" data-id="cycling" data-code="X-01" data-title="Off hours">
+        <p class="label"><span class="code">X-01</span>Off hours</p>
+        <h2>Bikes, builds, and a dog</h2>
+        <p class="meta">NYU Cycling Club · Jan 2025 – present</p>
+        <p>I help assemble bikes, adjust brakes and derailleurs, and trim fork steerer tubes to set stem height during bike fittings.</p>
+        <p>I fit my own bike the same way. The frame is a little big for me, so I cut down the fork’s steerer tube. A matching star-nut tool wasn’t available online, and the alternatives were expensive, so I 3D-printed my own to drive the star nut into the steerer.</p>
+        <div class="shots">
+          <figure class="shot" data-need="A bike photo">
+            <img src="images/bike-build.jpg" width="1600" height="1200" alt="My road bike on a stand mid-fitting, with the stem off and tools around it" loading="lazy">
+            <figcaption>Fitting my own bike, partway through cutting the steerer tube.</figcaption>
+          </figure>
+          <figure class="shot" data-need="A ride photo">
+            <img src="images/bike.jpg" width="1440" height="1080" alt="Two road bikes parked at night in front of the Lihu stone in Wuxi" loading="lazy">
+            <figcaption>A night ride to Lihu in Wuxi.</figcaption>
+          </figure>
+        </div>
+        <p>At home I also put together a PC, and I’m proud of how clean the cable management came out. And then there’s my dog.</p>
+        <div class="shots">
+          <figure class="shot" data-need="PC build photo">
+            <img src="images/pc-build.jpg" width="959" height="1200" alt="The inside of a white PC case with neatly routed and tied cables" loading="lazy">
+            <figcaption>Every cable routed and tied.</figcaption>
+          </figure>
+          <figure class="shot" data-need="Dog photo">
+            <img src="images/dog.jpg" width="586" height="731" alt="A fluffy white dog in a yellow bandana, blurred mid-motion" loading="lazy">
+            <figcaption>My dog, who will not hold still for a photo.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+    </div>
+  </aside>
+</div>
+<div class="draft-badge">Draft preview · dashed boxes are image slots and disappear once published</div>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  // Draft mode (local preview or ?draft): show what each missing image slot needs.
+  const draft = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || new URLSearchParams(location.search).has('draft');
+  root.classList.toggle('draft', draft);
+
+  const right = document.querySelector('.right');
+  const stage = right.querySelector('.stage');
+  const sheetLabel = right.querySelector('.sheet-label');
+  const closeBtn = right.querySelector('.close');
+  // Panels use data-id rather than id, so the browser never jumps to them on its own.
+  const panels = new Map([...stage.querySelectorAll('.panel')].map(p => [p.dataset.id, p]));
+  const keys = [...document.querySelectorAll('a.k')];
+  const narrow = matchMedia('(max-width: 900px)');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const baseTitle = document.title;
+  let current = null, layer = 0, opener = null, animate = false;
+
+  // Image slots: a figure whose file is missing is hidden (draft mode shows a placeholder instead).
+  document.querySelectorAll('figure.shot').forEach(fig => {
+    const img = fig.querySelector('img');
+    if (!img) return;
+    const need = document.createElement('div');
+    need.className = 'need';
+    const b = document.createElement('b'); b.textContent = 'Image needed';
+    const s = document.createElement('span'); s.textContent = fig.dataset.need || '';
+    const c = document.createElement('code'); c.textContent = img.getAttribute('src');
+    need.append(b, s, c);
+    fig.prepend(need);
+    const missing = () => fig.classList.add('missing');
+    img.addEventListener('error', missing);
+    img.addEventListener('load', () => fig.classList.remove('missing'));
+    if (img.complete && !img.naturalWidth) missing();
+  });
+
+  // The résumé link stays hidden until resume.pdf has been uploaded next to this page.
+  const resumeLinks = document.querySelectorAll('a[href="resume.pdf"]');
+  if (resumeLinks.length) {
+    fetch('resume.pdf', { method: 'HEAD', cache: 'no-store' })
+      .then(r => { if (!r.ok) throw new Error(String(r.status)); })
+      .catch(() => resumeLinks.forEach(a => { a.hidden = true; }));
+  }
+
+  const idFromHash = () => decodeURIComponent(location.hash.slice(1));
+
+  function show(id) {
+    if (!panels.has(id)) id = null;
+    if (!id && !narrow.matches) id = 'overview';
+    if (id === 'overview' && narrow.matches) id = null;
+    if (id !== current) {
+      if (current) panels.get(current).classList.remove('on', 'reveal');
+      current = id;
+      keys.forEach(k => k.getAttribute('href') === '#' + id ? k.setAttribute('aria-current', 'true') : k.removeAttribute('aria-current'));
+      if (id) {
+        const p = panels.get(id);
+        p.classList.add('on');
+        stage.scrollTop = 0;
+        layer += 1;
+        // Each panel is a new "layer": the hatch rotates 67°, like an LPBF scan strategy.
+        right.style.setProperty('--hatch', (45 + layer * 67) + 'deg');
+        if (animate && !calm.matches) { p.classList.remove('reveal'); void p.offsetWidth; p.classList.add('reveal'); }
+        sheetLabel.textContent = p.dataset.code + ' · ' + p.dataset.title;
+        document.title = id === 'overview' ? baseTitle : p.dataset.title + ' · ' + baseTitle;
+      } else {
+        document.title = baseTitle;
+      }
+    }
+    const open = narrow.matches && !!id;
+    if (open !== document.body.classList.contains('sheet')) {
+      document.body.classList.toggle('sheet', open);
+      if (open) closeBtn.focus({ preventScroll: true });
+      else if (opener) opener.focus({ preventScroll: true });
+    }
+  }
+
+  function go(id) {
+    const hash = id && id !== 'overview' ? '#' + id : '';
+    if (hash !== location.hash) {
+      try { history.pushState(null, '', hash || location.pathname + location.search); }
+      catch (e) { location.hash = hash; return; }
+    }
+    show(id);
+  }
+
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const id = a.getAttribute('href').slice(1);
+    if (!panels.has(id)) return;
+    e.preventDefault();
+    if (a.classList.contains('k')) opener = a;
+    go(id);
+  });
+  closeBtn.addEventListener('click', () => go(null));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && current && current !== 'overview') go(null);
+  });
+  addEventListener('popstate', () => show(idFromHash()));
+  addEventListener('hashchange', () => show(idFromHash()));
+  narrow.addEventListener('change', () => show(idFromHash()));
+
+  show(idFromHash());
+  if (location.hash) scrollTo(0, 0);
+  animate = true;
+})();
+</script>
+</body>
+</html>
